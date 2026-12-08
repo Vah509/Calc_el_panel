@@ -1,0 +1,43 @@
+# docker-compose.yml
+# ============================================================
+# Локальный запуск ЭлектроЩит вместе с PostgreSQL одной командой:
+#     docker compose up --build
+# Приложение: http://localhost:8000
+#
+# Данные Postgres хранятся в volume "pgdata" — переживают остановку
+# и пересоздание контейнеров (стираются только `docker compose down -v`).
+# Пароль ниже — только для локального ПК; наружу порт БД не
+# публикуется, доступен лишь приложению внутри compose-сети.
+#
+# Перенос данных с Railway: на Railway "Экспорт" (/backup) -> здесь
+# "Импорт" (/backup). Подробно — docs/LOCAL_DEPLOY.md.
+# ============================================================
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: localpass
+      POSTGRES_DB: elektroshchit
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Без healthcheck приложение может стартовать раньше, чем
+      # Postgres примет подключения, и init_db() упадёт на старте.
+      test: ["CMD-SHELL", "pg_isready -U postgres -d elektroshchit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:localpass@db:5432/elektroshchit
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

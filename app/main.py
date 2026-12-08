@@ -18,6 +18,7 @@ from app.engine.register import register_engine_tables
 from app.processors.router import register_processors
 from app.documents_chain.router import register_documents_chain
 from app.invoice_print.router import register_invoice_print
+from app.backup.router import register_backup
 from app.version import APP_VERSION
 
 app = FastAPI(title="ЭлектроЩит — Учёт калькуляций")
@@ -45,6 +46,10 @@ register_documents_chain(app, _templates)
 # invoice) — GET /invoice-print/{invoice_id}/pdf, см.
 # app/invoice_print/router.py.
 register_invoice_print(app)
+
+# Страница "Экспорт / импорт данных" (/backup) — перенос всей базы
+# одним JSON-файлом между Railway/ПК/другим проектом, см. app/backup/.
+register_backup(app, _templates)
 
 
 @app.on_event("startup")

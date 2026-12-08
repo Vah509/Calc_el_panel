@@ -37,6 +37,7 @@ app/
 ├── documents_chain/            ← страница "Цепочка документов"
 ├── invoice_print/               ← печатные формы счёта (PDF, Excel)
 ├── processors/                   ← разовые серверные обработчики (/processors)
+├── backup/                        ← экспорт/импорт всех данных JSON-файлом (/backup)
 ├── static/, templates/
 docs/
 └── HANDOFF.md              ← передача контекста между рабочими сессиями
@@ -47,6 +48,11 @@ entity_registry.md           ← полный реестр таблиц/поле
 `entity_registry.md`. Как устроен и расширяется CRUD-движок — в
 `app/engine/ENGINE.md`. Оба обновляются по факту изменений кода, не
 задним числом.
+
+## Перенос и локальный запуск
+
+Экспорт/импорт данных, запуск на ПК (`start.bat`, `docker-compose.yml`)
+и развёртывание в другом проекте Railway — см. `docs/LOCAL_DEPLOY.md`.
 
 ## Обновление проекта
 
